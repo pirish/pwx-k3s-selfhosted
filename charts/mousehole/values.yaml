@@ -97,11 +97,11 @@ resources: {}
 # This is to setup the liveness and readiness probes more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
 livenessProbe:
   httpGet:
-    path: /state
+    path: /health
     port: http
 readinessProbe:
   httpGet:
-    path: /state
+    path: /health
     port: http
 
 # This section is for setting up autoscaling more information can be found here: https://kubernetes.io/docs/concepts/workloads/autoscaling/
@@ -144,13 +144,29 @@ mousehole:
   timezone: "UTC"
   # The path to the state directory inside the Mousehole container.
   stateDirPath: "/srv/mousehole"
-  # The interval in seconds at which Mousehole checks for new data.
-  checkInterval: 300
-  # The duration in seconds after which a response is considered stale.
-  staleResponse: 86400
-  # Custom User-Agent string (optional)
-  userAgent: ""
-  # Password for mousehole authentication (if set, a Kubernetes Secret will be created)
+  # The interval in seconds between automatic updates (MOUSEHOLE_UPDATE_INTERVAL_SECONDS).
+  updateInterval: 300
+  # Log verbosity: error, warn, info, debug (MOUSEHOLE_LOG_LEVEL).
+  logLevel: ""
+  # Comma-separated allowlist of Host header values (MOUSEHOLE_ALLOWED_HOSTS).
+  allowedHosts: ""
+  # Comma-separated allowlist of Origin header values (MOUSEHOLE_ALLOWED_ORIGINS).
+  allowedOrigins: ""
+  # Set to true to add the Secure flag to session cookies (MOUSEHOLE_HTTPS_ONLY_COOKIES).
+  httpsOnlyCookies: false
+  # Set to true to disable all authentication (mutually exclusive with authPassword/authToken).
+  insecureAllowNoAuth: false
+  # Timeout in seconds waiting for MAM responses (MOUSEHOLE_MAM_REQUEST_TIMEOUT_SECONDS, default: 10).
+  mamRequestTimeout: ""
+  # Browser login session validity in seconds (MOUSEHOLE_SESSION_DURATION_SECONDS, default: 604800).
+  sessionDuration: ""
+  # Password for web UI login (stored in Kubernetes Secret as MOUSEHOLE_AUTH_PASSWORD).
   authPassword: ""
-  # Use an existing Secret containing MOUSEHOLE_AUTH_PASSWORD
+  # Bearer token for API clients (stored in Kubernetes Secret as MOUSEHOLE_AUTH_TOKEN).
+  authToken: ""
+  # Required Mousehole-Proxy-Secret header value (stored in Kubernetes Secret as MOUSEHOLE_PROXY_SECRET).
+  proxySecret: ""
+  # Initial MAM cookie used when no state file exists (stored in Kubernetes Secret as MOUSEHOLE_SEED_COOKIE).
+  seedCookie: ""
+  # Use an existing Secret containing MOUSEHOLE_AUTH_PASSWORD / MOUSEHOLE_AUTH_TOKEN / MOUSEHOLE_PROXY_SECRET / MOUSEHOLE_SEED_COOKIE.
   existingSecret: ""

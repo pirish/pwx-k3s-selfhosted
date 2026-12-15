@@ -6,4 +6,36 @@ metadata:
     {{- include "cloudflared.labels" . | nindent 4 }}
 data:
   TUNNEL_METRICS: "{{ .Values.CFConfig.metricsCidr }}:{{ .Values.service.port }}"
+  {{- if .Values.CFConfig.protocol }}
+  TUNNEL_TRANSPORT_PROTOCOL: {{ .Values.CFConfig.protocol | quote }}
+  {{- end }}
+  {{- if .Values.CFConfig.edgeIpVersion }}
+  TUNNEL_EDGE_IP_VERSION: {{ .Values.CFConfig.edgeIpVersion | quote }}
+  {{- end }}
+  {{- if .Values.CFConfig.logLevel }}
+  TUNNEL_LOGLEVEL: {{ .Values.CFConfig.logLevel | quote }}
+  {{- end }}
+  {{- if .Values.CFConfig.postQuantum }}
+  TUNNEL_POST_QUANTUM: "true"
+  {{- end }}
+  {{- if .Values.CFConfig.gracePeriod }}
+  TUNNEL_GRACE_PERIOD: {{ .Values.CFConfig.gracePeriod | quote }}
+  {{- end }}
+  {{- if not (kindIs "invalid" .Values.CFConfig.retries) }}
+  {{- if not (eq (toString .Values.CFConfig.retries) "") }}
+  TUNNEL_RETRIES: {{ .Values.CFConfig.retries | quote }}
+  {{- end }}
+  {{- end }}
+  {{- if .Values.CFConfig.region }}
+  TUNNEL_REGION: {{ .Values.CFConfig.region | quote }}
+  {{- end }}
+  {{- if .Values.CFConfig.metricsUpdateFreq }}
+  TUNNEL_METRICS_UPDATE_FREQ: {{ .Values.CFConfig.metricsUpdateFreq | quote }}
+  {{- end }}
+  {{- if .Values.CFConfig.disableQuicPmtu }}
+  TUNNEL_DISABLE_QUIC_PMTU: "true"
+  {{- end }}
+  {{- if .Values.CFConfig.noPrechecks }}
+  TUNNEL_NO_PRECHECKS: "true"
+  {{- end }}
 

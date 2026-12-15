@@ -124,6 +124,18 @@ autoscaling:
 copyparty:
   ldPreload: "/usr/lib/libmimalloc-secure.so.NOPE"
   pythonUnbuffered: "1"
+  # Optional timezone (e.g. "Etc/UTC")
+  timezone: ""
+  # Optional PRTY_CONFIG value (path or arguments)
+  prtyConfig: ""
+
+# Graceful termination period (upstream recommends 15s for thumbnailer completion)
+terminationGracePeriodSeconds: 15
+
+# Custom arguments to pass to copyparty
+args: []
+# Additional arguments appended to container args
+extraArgs: []
 
 # Existing ConfigMap or Secret reference for copyparty.conf
 config:

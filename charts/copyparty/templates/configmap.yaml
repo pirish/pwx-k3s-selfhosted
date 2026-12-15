@@ -8,6 +8,12 @@ metadata:
 data:
   LD_PRELOAD: {{ .Values.copyparty.ldPreload | default "/usr/lib/libmimalloc-secure.so.NOPE" | quote }}
   PYTHONUNBUFFERED: {{ .Values.copyparty.pythonUnbuffered | default "1" | quote }}
+  {{- if .Values.copyparty.timezone }}
+  TZ: {{ .Values.copyparty.timezone | quote }}
+  {{- end }}
+  {{- if .Values.copyparty.prtyConfig }}
+  PRTY_CONFIG: {{ .Values.copyparty.prtyConfig | quote }}
+  {{- end }}
 {{- if .Values.configMapConfig.enabled }}
 ---
 apiVersion: v1
@@ -20,5 +26,5 @@ metadata:
     "helm.sh/resource-policy": keep
 data:
   copyparty.conf: |
-    {{ .Values.configMapConfig.data | nindent 4 }}
+    {{- .Values.configMapConfig.data | nindent 4 }}
 {{- end }}

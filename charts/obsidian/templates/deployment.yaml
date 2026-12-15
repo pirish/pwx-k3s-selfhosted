@@ -46,7 +46,7 @@ spec:
           {{- if .Values.obsidian.existingSecret }}
           - secretRef:
               name: {{ .Values.obsidian.existingSecret }}
-          {{- else if and .Values.obsidian.password (ne .Values.obsidian.useSecret false) }}
+          {{- else if and (or .Values.obsidian.password .Values.obsidian.viewonlyPassword) (ne .Values.obsidian.useSecret false) }}
           - secretRef:
               name: {{ include "obsidian.fullname" . }}-secret
           {{- end }}

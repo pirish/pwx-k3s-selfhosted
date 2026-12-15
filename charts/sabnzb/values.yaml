@@ -169,6 +169,12 @@ persistence:
     accessMode: ReadWriteOnce
     size: 50Gi
     existingClaim: ""
+  incompleteDownloads:
+    enabled: false
+    storageClass: ""
+    accessMode: ReadWriteOnce
+    size: 50Gi
+    existingClaim: ""
 
 # Secret configuration for sensitive values (API keys, indexer credentials, etc.)
 secret:
@@ -199,3 +205,9 @@ sabnzb:
   puid: 1000
   pgid: 1000
   timezone: "Etc/UTC"
+  # Optional file creation mask (e.g. "022")
+  umask: ""
+  # Optional LinuxServer.io Docker Mods (pipe-separated)
+  dockerMods: ""
+  # Optional packages to install via universal-package-install mod
+  installPackages: ""

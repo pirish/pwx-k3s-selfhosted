@@ -167,9 +167,10 @@ obsidian:
   # Basic HTTP authentication (optional)
   customUser: ""
   password: ""
-  # Set to true to store password in a Kubernetes Secret (default true). Set to false to store in ConfigMap.
+  viewonlyPassword: "" # VIEWONLY_PASSWORD: read-only session password
+  # Set to true to store passwords in a Kubernetes Secret (default true). Set to false to store in ConfigMap.
   useSecret: true
-  # Name of an existing Secret containing PASSWORD to use instead of creating one
+  # Name of an existing Secret containing PASSWORD (and optionally VIEWONLY_PASSWORD) to use instead of creating one
   existingSecret: ""
 
   # Custom ports / path configuration
@@ -192,6 +193,9 @@ obsidian:
   noDecor: false       # NO_DECOR: run without window borders for PWA
   noFull: false        # NO_FULL: do not automatically fullscreen applications
   noGamepad: false     # NO_GAMEPAD: disable userspace gamepad interposer
+  noWebcam: false      # NO_WEBCAM: disable virtual webcam device
+  exitOnAppClose: false # EXIT_ON_APP_CLOSE: exit container when application closes
+  xcursorSize: ""      # XCURSOR_SIZE: cursor size in pixels (e.g. "24")
   disableZink: false   # DISABLE_ZINK: do not set Zink env vars if GPU detected
   disableDri3: false   # DISABLE_DRI3: disable DRI3 acceleration
   maxRes: ""           # MAX_RES: e.g. "3840x2160", "1920x1080" (default: 16k)
@@ -217,6 +221,7 @@ obsidian:
     disableSudo: false         # DISABLE_SUDO: disables sudo and passwordless sudo config
     disableTerminals: false    # DISABLE_TERMINALS: disables common terminal emulators
     disableCloseButton: false  # DISABLE_CLOSE_BUTTON: removes close button from window titlebars
+    disableWindowButtons: false # DISABLE_WINDOW_BUTTONS: disables all window titlebar buttons (Selkies 2.3+)
     disableMouseButtons: false # DISABLE_MOUSE_BUTTONS: disables right/middle-click context menus
     hardenKeybinds: false      # HARDEN_KEYBINDS: disables Alt+F4, Alt+Escape, etc.
     restartApp: false          # RESTART_APP: watchdog service that automatically restarts Obsidian if closed
@@ -272,6 +277,18 @@ obsidian:
     # SELKIES_ENABLE_SHARING: "true"
     # SELKIES_ENABLE_COLLAB: "true"
     # SELKIES_ENABLE_SHARED: "true"
+    # Selkies 2.3+ built-in window manager, webcam, printing & security options:
+    # SELKIES_WM: "true"
+    # SELKIES_WM_DECORATIONS: "true"
+    # SELKIES_WM_BUTTONS: "true"
+    # SELKIES_WM_KEYBINDS: "true"
+    # SELKIES_WM_MAXIMIZE: "false"
+    # SELKIES_WM_MENUS: "true"
+    # SELKIES_WEBCAM_ENABLED: "false"
+    # SELKIES_PRINTING_ENABLED: "false"
+    # SELKIES_ALLOWED_ORIGINS: ""
+    # SELKIES_FRAME_ANCESTORS: ""
+    # SELKIES_ENABLE_METRICS_HTTP: "false"
 
 # Pass arbitrary environment variables or Secret references
 env: []

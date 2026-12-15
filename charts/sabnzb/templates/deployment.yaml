@@ -87,6 +87,10 @@ spec:
             - name: downloads
               mountPath: /downloads
             {{- end }}
+            {{- if or (and .Values.persistence .Values.persistence.incompleteDownloads .Values.persistence.incompleteDownloads.enabled) (and .Values.persistence .Values.persistence.incompleteDownloads .Values.persistence.incompleteDownloads.existingClaim) }}
+            - name: incomplete-downloads
+              mountPath: /incomplete-downloads
+            {{- end }}
           {{- with .Values.volumeMounts }}
             {{- toYaml . | nindent 12 }}
           {{- end }}
@@ -108,6 +112,15 @@ spec:
         - name: downloads
           persistentVolumeClaim:
             claimName: {{ include "sabnzb.fullname" . }}-downloads-pvc
+        {{- end }}
+        {{- if and .Values.persistence .Values.persistence.incompleteDownloads .Values.persistence.incompleteDownloads.existingClaim }}
+        - name: incomplete-downloads
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.incompleteDownloads.existingClaim }}
+        {{- else if and .Values.persistence .Values.persistence.incompleteDownloads .Values.persistence.incompleteDownloads.enabled }}
+        - name: incomplete-downloads
+          persistentVolumeClaim:
+            claimName: {{ include "sabnzb.fullname" . }}-incomplete-downloads-pvc
         {{- end }}
       {{- with .Values.volumes }}
         {{- toYaml . | nindent 8 }}

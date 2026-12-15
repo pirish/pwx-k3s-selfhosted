@@ -46,7 +46,7 @@ spec:
           {{- if .Values.mousehole.existingSecret }}
           - secretRef:
               name: {{ .Values.mousehole.existingSecret }}
-          {{- else if .Values.mousehole.authPassword }}
+          {{- else if or .Values.mousehole.authPassword .Values.mousehole.authToken .Values.mousehole.proxySecret .Values.mousehole.seedCookie }}
           - secretRef:
               name: {{ include "mousehole.fullname" . }}-secret
           {{- end }}

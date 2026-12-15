@@ -9,6 +9,9 @@ data:
   RELAY_PORT: "{{ .Values.aws.ses.port }}"
   FROM_EMAIL: "{{ .Values.aws.ses.fromEmail }}"
   TO_EMAIL: "{{ .Values.aws.ses.toEmail }}"
+  {{- if .Values.postfix.acceptedNetworks }}
+  ACCEPTED_NETWORKS: {{ .Values.postfix.acceptedNetworks | quote }}
+  {{- end }}
   RECIPIENT_RESTRICTIONS: "{{ .Values.postfix.recipientRestrictions | default "permit_mynetworks permit_sasl_authenticated reject_unauth_destination" }}"
   USE_TLS: "{{ .Values.aws.ses.useTls | default "yes" }}"
   TLS_VERIFY: "{{ .Values.aws.ses.tlsVerify | default "yes" }}"

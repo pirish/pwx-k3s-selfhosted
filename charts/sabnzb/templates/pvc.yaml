@@ -33,3 +33,21 @@ spec:
     requests:
       storage: {{ .Values.persistence.downloads.size | default "50Gi" }}
 {{- end }}
+{{- if and .Values.persistence.incompleteDownloads .Values.persistence.incompleteDownloads.enabled (not .Values.persistence.incompleteDownloads.existingClaim) }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "sabnzb.fullname" . }}-incomplete-downloads-pvc
+  labels:
+    {{- include "sabnzb.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - {{ .Values.persistence.incompleteDownloads.accessMode | default "ReadWriteOnce" }}
+  {{- if .Values.persistence.incompleteDownloads.storageClass }}
+  storageClassName: {{ .Values.persistence.incompleteDownloads.storageClass | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.persistence.incompleteDownloads.size | default "50Gi" }}
+{{- end }}

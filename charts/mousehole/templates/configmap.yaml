@@ -6,11 +6,32 @@ metadata:
   labels:
     {{- include "mousehole.labels" . | nindent 4 }}
 data:
-  TZ: {{ .Values.mousehole.timezone }}
+  TZ: {{ .Values.mousehole.timezone | quote }}
   MOUSEHOLE_PORT: {{ .Values.service.port | quote }}
-  MOUSEHOLE_STATE_DIR_PATH: {{ .Values.mousehole.stateDirPath }}
-  {{- if .Values.mousehole.userAgent }}
-  MOUSEHOLE_USER_AGENT: {{ .Values.mousehole.userAgent | quote }}
+  MOUSEHOLE_STATE_DIR_PATH: {{ .Values.mousehole.stateDirPath | quote }}
+  MOUSEHOLE_UPDATE_INTERVAL_SECONDS: {{ .Values.mousehole.updateInterval | default .Values.mousehole.checkInterval | default 300 | quote }}
+  {{- if .Values.mousehole.logLevel }}
+  MOUSEHOLE_LOG_LEVEL: {{ .Values.mousehole.logLevel | quote }}
   {{- end }}
-  MOUSEHOLE_CHECK_INTERVAL_SECONDS: {{ .Values.mousehole.checkInterval | quote }}
-  MOUSEHOLE_STALE_RESPONSE_SECONDS: {{ .Values.mousehole.staleResponse | quote }}
+  {{- if .Values.mousehole.allowedHosts }}
+  MOUSEHOLE_ALLOWED_HOSTS: {{ .Values.mousehole.allowedHosts | quote }}
+  {{- end }}
+  {{- if .Values.mousehole.allowedOrigins }}
+  MOUSEHOLE_ALLOWED_ORIGINS: {{ .Values.mousehole.allowedOrigins | quote }}
+  {{- end }}
+  {{- if .Values.mousehole.httpsOnlyCookies }}
+  MOUSEHOLE_HTTPS_ONLY_COOKIES: "true"
+  {{- end }}
+  {{- if .Values.mousehole.insecureAllowNoAuth }}
+  MOUSEHOLE_INSECURE_ALLOW_NO_AUTH: "true"
+  {{- end }}
+  {{- if not (kindIs "invalid" .Values.mousehole.mamRequestTimeout) }}
+  {{- if not (eq (toString .Values.mousehole.mamRequestTimeout) "") }}
+  MOUSEHOLE_MAM_REQUEST_TIMEOUT_SECONDS: {{ .Values.mousehole.mamRequestTimeout | quote }}
+  {{- end }}
+  {{- end }}
+  {{- if not (kindIs "invalid" .Values.mousehole.sessionDuration) }}
+  {{- if not (eq (toString .Values.mousehole.sessionDuration) "") }}
+  MOUSEHOLE_SESSION_DURATION_SECONDS: {{ .Values.mousehole.sessionDuration | quote }}
+  {{- end }}
+  {{- end }}

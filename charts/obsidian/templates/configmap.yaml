@@ -18,6 +18,9 @@ data:
   {{- if and .Values.obsidian.password (eq .Values.obsidian.useSecret false) }}
   PASSWORD: {{ .Values.obsidian.password | quote }}
   {{- end }}
+  {{- if and .Values.obsidian.viewonlyPassword (eq .Values.obsidian.useSecret false) }}
+  VIEWONLY_PASSWORD: {{ .Values.obsidian.viewonlyPassword | quote }}
+  {{- end }}
   {{- if .Values.obsidian.customPort }}
   CUSTOM_PORT: {{ .Values.obsidian.customPort | quote }}
   {{- end }}
@@ -58,6 +61,15 @@ data:
   {{- end }}
   {{- if .Values.obsidian.noGamepad }}
   NO_GAMEPAD: "true"
+  {{- end }}
+  {{- if .Values.obsidian.noWebcam }}
+  NO_WEBCAM: "true"
+  {{- end }}
+  {{- if .Values.obsidian.exitOnAppClose }}
+  EXIT_ON_APP_CLOSE: "true"
+  {{- end }}
+  {{- if .Values.obsidian.xcursorSize }}
+  XCURSOR_SIZE: {{ .Values.obsidian.xcursorSize | quote }}
   {{- end }}
   {{- if .Values.obsidian.disableZink }}
   DISABLE_ZINK: "true"
@@ -121,6 +133,9 @@ data:
   {{- if and .Values.obsidian.hardening .Values.obsidian.hardening.disableCloseButton }}
   DISABLE_CLOSE_BUTTON: "true"
   {{- end }}
+  {{- if and .Values.obsidian.hardening .Values.obsidian.hardening.disableWindowButtons }}
+  DISABLE_WINDOW_BUTTONS: "true"
+  {{- end }}
   {{- if and .Values.obsidian.hardening .Values.obsidian.hardening.disableMouseButtons }}
   DISABLE_MOUSE_BUTTONS: "true"
   {{- end }}
@@ -137,6 +152,8 @@ data:
   {{- end }}
   {{- end }}
   {{- end }}
+  {{- if and .Values.extraEnv (kindIs "map" .Values.extraEnv) }}
   {{- range $key, $val := .Values.extraEnv }}
   {{ $key }}: {{ $val | quote }}
+  {{- end }}
   {{- end }}

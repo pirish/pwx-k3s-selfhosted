@@ -151,3 +151,23 @@ extraEnvFrom: []
 
 CFConfig:
   metricsCidr: "127.0.0.1"
+  # Transport protocol between cloudflared and Cloudflare edge: auto, quic, http2
+  protocol: ""
+  # Edge IP version: auto, 4, 6
+  edgeIpVersion: ""
+  # Log verbosity: debug, info, warn, error, fatal
+  logLevel: ""
+  # Enable post-quantum cryptography for tunnel connections
+  postQuantum: false
+  # Grace period before forcefully shutting down connections (e.g. "30s")
+  gracePeriod: ""
+  # Maximum number of retries for connection/protocol errors (e.g. "5")
+  retries: ""
+  # Cloudflare edge region to connect to (e.g. "us")
+  region: ""
+  # Frequency to refresh metrics (e.g. "5s")
+  metricsUpdateFreq: ""
+  # Disable QUIC path MTU discovery
+  disableQuicPmtu: false
+  # Disable startup prechecks
+  noPrechecks: false

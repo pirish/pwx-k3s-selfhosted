@@ -8,4 +8,13 @@ metadata:
 data:
   PUID: "{{ .Values.sabnzb.puid }}"
   PGID: "{{ .Values.sabnzb.pgid }}"
-  TZ: {{ .Values.sabnzb.timezone }}
+  TZ: {{ .Values.sabnzb.timezone | quote }}
+  {{- if .Values.sabnzb.umask }}
+  UMASK: {{ .Values.sabnzb.umask | quote }}
+  {{- end }}
+  {{- if .Values.sabnzb.dockerMods }}
+  DOCKER_MODS: {{ .Values.sabnzb.dockerMods | quote }}
+  {{- end }}
+  {{- if .Values.sabnzb.installPackages }}
+  INSTALL_PACKAGES: {{ .Values.sabnzb.installPackages | quote }}
+  {{- end }}
